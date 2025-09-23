@@ -1,0 +1,13 @@
+#root {
+  max-width: 1280px;
+  padding: 2rem;
+  background: linear-gradient(to bottom, #ffffff, #007bff);
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
