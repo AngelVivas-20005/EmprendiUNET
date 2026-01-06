@@ -8,7 +8,7 @@ const postSchema = new mongoose.Schema({
     },
     bussiness: {
         type: mongoose.Schema.Types.ObjectId,
-        required: true,
+        required: false,
         ref: 'StartUp'
     },
     name: {
@@ -21,12 +21,23 @@ const postSchema = new mongoose.Schema({
     },
     imageURL: {
         type: String,
+    },
+    typeOf: {
+        type: String,
         required: true
     },
     createdAt: {
         type: Date,
         default: Date.now,
-    }
+    },
+    likes: [{ // Array de IDs de usuario que han dado "like"
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    }],
+    comments: [{ 
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Comment' 
+    }]
 });
 
 const Post = mongoose.model('Post', postSchema);

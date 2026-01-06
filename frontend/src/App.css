@@ -11,3 +11,8 @@
 .read-the-docs {
   color: #888;
 }
+
+body, html {
+    overflow-x: hidden; /* Evita la barra de desplazamiento horizontal */
+    width: 100%; /* Asegura que ocupe el 100% */
+}

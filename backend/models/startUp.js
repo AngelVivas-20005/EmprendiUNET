@@ -11,10 +11,20 @@ const startUpSchema = new mongoose.Schema({
         required: true,
         unique: true
     },
-    group: {
+    profilePicture: {
+        type: String,
+        default: '/uploads/default-startup-profile.png'
+    },
+    group: [{
         type: String,
         required: true
-    },
+    }],
+    whatsapp: {
+        type: String,
+    },  
+    status: {
+        type: String,
+    }, 
     about: {
         type: String,
         required: true

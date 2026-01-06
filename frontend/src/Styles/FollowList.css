@@ -1,0 +1,127 @@
+.follow-list-page-container {
+
+    width: 800px; 
+    overflow: hidden;
+    padding: 30px; 
+    margin: 40px auto; 
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.follow-list-page-container h1 {
+    color: #133d87;
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e8e8f5;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.no-results-message {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-size: 1.1em;
+}
+
+.search-results {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.search-result-itemd {
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 14px;
+
+}
+
+.result-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.result-link:hover {
+    background-color: #e4e6eb;
+    transform: translateY(-2px);
+}
+
+.result-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 3px solid #133d87;
+    min-width: 50px;
+}
+
+.result-info {
+    flex-grow: 1;
+}
+
+.result-info h4 {
+    margin: 0;
+    color: #333;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.result-info p {
+    margin: 0;
+    color: #777;
+    font-size: 0.9em;
+}
+
+.result-type {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .follow-list-page-container {
+        width: 95%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+}
+
+.user-type-badge {
+
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75em; 
+    letter-spacing: 0.5px;
+    margin-left: auto; 
+    min-width: 70px;
+    text-align: center;
+    color: #133d87;
+    border: 1px solid #c4c4e0;
+}
+
+.tag{
+    display: inline-block;
+    background-color: #e8e8f5;
+    color: #133d87;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin: 0;
+    white-space: normal;
+    word-break: break-all; 
+    overflow-wrap: break-word;
+}

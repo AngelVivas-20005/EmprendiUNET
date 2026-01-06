@@ -1,12 +1,14 @@
 //Imports necesario para que funcione el Routing y tener varias visualizaciones de forma ordenada
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import RegisterForm from './RegisterForm.jsx';
-import LoginForm from './LoginForm.jsx';
-import UserProfile from './UserProfile.jsx';
-import FollowList from './FollowList.jsx';
-import CreateStartupForm from './CreateStartUpForm.jsx';
-import StartupProfile from './StartUpProfile.jsx';
-import ProtectedRoute from './ProtectedRoute.jsx';
+import RegisterForm from './Basic/RegisterForm.jsx';
+import LoginForm from './Basic/LoginForm.jsx';
+import UserProfile from './Pages/UserProfile.jsx';
+import FollowList from './Pages/FollowList.jsx';
+import CreateStartupForm from './Pages/CreateStartUpForm.jsx';
+import StartupProfile from './Pages/StartUpProfile.jsx';
+import ProtectedRoute from './Pages/ProtectedRoute.jsx';
+import PostDetail from './Pages/PostDetail.jsx';
+import HomePage from './Pages/HomePage.jsx';
 
 
 //La funcion principal de la aplicacion
@@ -21,10 +23,12 @@ function App() {
         <Route path="/login" element={<LoginForm />} /> {/*La pagina de inicio de sesion*/}
 
         <Route path="/" element={<ProtectedRoute />}>
+          <Route path="users/home" element={<HomePage/>} /> {/*La pagina de informacion del USUARIO*/}
           <Route path="users/profile/:userId" element={<UserProfile />} /> {/*La pagina de informacion del USUARIO*/}
           <Route path="/users/:userId/:type" element={<FollowList />} />
           <Route path="create-startup" element={<CreateStartupForm />} />
           <Route path="startups/:startupId" element={<StartupProfile />} />
+          <Route path="/posts/:postId" element={<PostDetail />} />
         </Route>
 
       </Routes>

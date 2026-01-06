@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
-import './Register.css';
+import '../Styles/Register.css';
+
+const validMajors = ['Ingeniería Industrial', 'Ingenieria Mecánica', 'Ingenieria Agronómica',
+  'Ingeniería en Producción Animal', 'Ingenieria Agroindustrial', 'Ingenieria Electrónica',
+  'Ingeniería en Informatica', 'Ingenieria Ambiental', 'Licenciatura en Arquitectura',
+  'Ingenieria Civil', 'Licenciatura en Música', 'Licenciatura en Psicología',
+  'TSU en Entrenamiento Deportivo', 'Otro'];
 
 const RegisterForm = () => {
 
-  {/*Lo usamos para limpiar o inicilizar los valores del form*/ }
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,25 +20,13 @@ const RegisterForm = () => {
     majoringIn: ''
   });
 
-  {/*Para mostrar y setear las posibles CARRERAS disponibles en la UNET*/ }
-  const validMajors = [
-    'Ingeniería en Informatica',
-    'Ingeniería Industrial',
-    'Ingeniería en Producción Animal',
-    'Licenciatura en Arquitectura',
-    'TSU en Entrenamiento Deportivo',
-    'Licenciatura en Musica',
-    'TSU en Dise;o Grafico'
-  ];
-
-  {/*Variables que ayudan con los estados y la informacion que se ingresa*/ }
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
-  const navigate = useNavigate(); {/*Ayuda a cambiar de ruta haciendo que nos podamos mover comodamente*/ }
+  const [editMajoringIn, setEditMajoringIn] = useState('');
+  const navigate = useNavigate();
 
-  {/*Evento que por cada cambio en los inputs va guardando informacion*/ }
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "password") {
@@ -45,21 +38,34 @@ const RegisterForm = () => {
     }
   };
 
-  {/*Evento que al darle al boton de registrar hace un nuevo usuario activando con el fecth procesos en el backend del programa 'index.js'*/ }
+  const handleMajorChange = (e) => {
+    const { value, checked } = e.target;
+
+    setEditMajoringIn(prevMajoringIn => {
+
+      if (checked) { return value; }
+
+      if (!checked && prevMajoringIn === value) { return ''; }
+
+      return prevMajoringIn;
+    });
+
+  };
+
   const handleSubmit = async (e) => {
+    formData.majoringIn = editMajoringIn; 
     e.preventDefault();
     setPasswordError('');
     setError(null);
     setSuccess(false);
 
-    {/*Verifica que ambas contrase;as coincidan (buena practica en registro para WebApps)*/ }
     if (formData.password !== confirmPassword) {
       setPasswordError("Las contraseñas no coinciden.");
       return;
     }
 
     try {
-      {/*Activa una peticion del tipo POST en el backend para guardar el usuario en la DB enviandolo como un JSON que es lo que lee el archivo js*/ }
+
       const response = await fetch('http://localhost:3000/api/users/register', {
         method: 'POST',
         headers: {
@@ -74,7 +80,6 @@ const RegisterForm = () => {
         throw new Error(data.message || 'Error al registrar el usuario');
       }
 
-      {/*Limpia el formulario de registro*/ }
       setSuccess(true);
       setFormData({
         name: '',
@@ -85,7 +90,6 @@ const RegisterForm = () => {
         majoringIn: ''
       });
       setConfirmPassword('');
-      {/*Redirige al login automaticamente despues de guardar el usuario*/ }
       navigate('/login')
 
     } catch (error) {
@@ -93,7 +97,6 @@ const RegisterForm = () => {
     }
   };
 
-  {/*Retorna el HTML o la vista de Registro*/ }
   return (
     <div className="page-center">
 
@@ -125,15 +128,29 @@ const RegisterForm = () => {
             <input type="password" id="verify-password" name="verify-password" value={confirmPassword} onChange={handleChange} required />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="majoringIn">Especialidad:</label>
-            <input list="majoring-options" type="text" id="majoringIn" name="majoringIn" value={formData.majoringIn} onChange={handleChange}
-              onBlur={(e) => { // <-- Se activa cuando el usuario sale del campo
-                if (!validMajors.includes(e.target.value)) {
-                  setFormData({ ...formData, majoringIn: '' }); // Limpia el campo si no es válido
-                }
-              }} required />
-            <datalist id="majoring-options"> {validMajors.map((major, index) => (<option key={index} value={major} />))} </datalist>
+          <div className='form-group'>
+            <label htmlFor="password">Elige una carrera:</label>
+            <div className="category-tags-selection-container">
+
+              {validMajors.map(major => (
+
+                <label key={major} className="category-tag-label">
+
+                  <input
+                    type="checkbox"
+                    value={major}
+                    checked={editMajoringIn === major}
+                    onChange={handleMajorChange}
+                    style={{ display: 'none' }}
+                  />
+
+                  <span className={`tag-button ${editMajoringIn === major ? 'selected-tag' : ''}`}> {major} </span>
+
+                </label>
+              ))}
+
+            </div>
+
           </div>
 
           <button type="submit" className="submit-btn">Registrar</button>
@@ -141,8 +158,6 @@ const RegisterForm = () => {
         </form>
 
         <p className="form-link">¿Ya tienes una cuenta? ==&gt; <Link to="/login">Inicia sesión aquí</Link></p>
-
-        {/*Mensajes de errores posibles en la creacion del usuario*/}
         {passwordError && <div className="error-message">{passwordError}</div>}
         {success && <div className="success-message">¡Registro exitoso!</div>}
         {error && <div className="error-message">Error: {error}</div>}

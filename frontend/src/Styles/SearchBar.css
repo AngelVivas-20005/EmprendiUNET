@@ -1,0 +1,88 @@
+.search-results-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    /* Cambiamos el fondo del dropdown para contrastar con las tarjetas blancas */
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    z-index: 1001;
+    padding: 5px;
+}
+
+.search-result-item {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* CLAVE 1: Separador visible y efecto hover para resultados */
+.result-item {
+    /* Estilo de Tarjeta (Similar a .info-card) */
+    border-radius: 8px;
+    /* Bordes redondeados */
+    background-color: #FFFFFF;
+    margin-bottom: 8px;
+    /* Espacio entre las tarjetas */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    /* Sombra sutil para levantar la tarjeta */
+    border-bottom: none;
+    /* Elimina la línea divisoria */
+}
+
+.result-item:last-child {
+    margin-bottom: 0;
+    /* No se necesita margen en el último elemento */
+}
+
+.result-item:hover {
+    background-color: #e4e6eb;
+    cursor: pointer;
+}
+
+
+/* El enlace mantiene su layout flex y padding */
+.result-link {
+    display: flex;
+    align-items: center;
+    /* Ajustamos el padding para que quede bien dentro de la tarjeta */
+    padding: 8px 10px;
+    text-decoration: none;
+    min-width: 0;
+}
+
+/* Imagen de perfil */
+.result-image {
+    width: 38px;
+    /* Reducción de imagen anterior */
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 1px solid #ddd;
+    /* CLAVE: Espacio extra en el link cuando no hay badge */
+    margin-bottom: 5px;
+}
+
+/* Contenedor de texto */
+.result-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* Estilos de texto con recorte y TAMAÑO CORREGIDO */
+.result-type,
+.user-badge,
+.startup-badge {
+    display: none !important;
+}
+
+.search-container {
+    width: 100%;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* FIN DEL ARCHIVO - LA LLAVE EXTRA HA SIDO ELIMINADA AQUÍ */
